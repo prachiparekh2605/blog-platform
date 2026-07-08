@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+
+<div class="hero">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-6">
+
+            <h1>
+                Welcome to <br>
+                <span>Blog Platform</span>
+            </h1>
+
+            <p class="mt-3">
+
+                Discover inspiring stories, share your knowledge, and connect with people through beautifully written blogs.
+
+            </p>
+
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('blog.create_post') }}" class="btn btn-custom mt-3">
+                Start Writing
+            </a>
+            {% else %}
+            <a href="{{ url_for('auth.register') }}" class="btn btn-custom mt-3">
+                Join Now
+            </a>
+            {% endif %}
+
+        </div>
+
+        <div class="col-lg-6 text-center">
+
+            
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Latest Posts -->
+
+<h2 class="mb-4 mt-5">
+    Latest Blogs
+</h2>
+
+<div class="row">
+
+{% for post in posts %}
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+    <div class="card h-100">
+
+        {% if post.image %}
+
+        <img
+            src="{{ url_for('static', filename='uploads/' + post.image) }}"
+            class="card-img-top"
+        >
+
+        {% else %}
+
+        <img
+            src="{{ url_for('static', filename='images/default-blog.jpg') }}"
+            class="card-img-top"
+        >
+
+        {% endif %}
+
+        <div class="card-body d-flex flex-column">
+
+            <small>
+
+                {{ post.author.name }}
+
+                •
+
+                {{ post.created_at.strftime('%d %b %Y') }}
+
+            </small>
+
+            <h3 class="card-title mt-2">
+
+                {{ post.title }}
+
+            </h3>
+
+            <p>
+
+                {{ post.content[:120] }}...
+
+            </p>
+
+            <a
+                href="{{ url_for('blog.view_post', post_id=post.id) }}"
+                class="read-btn mt-auto"
+            >
+
+                Read More →
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Create Post{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+        <div class="card shadow">
+
+            <div class="card-header">
+                <h3>
+    {% if edit %}
+        Edit Blog Post
+    {% else %}
+        Create Blog Post
+    {% endif %}
+</h3>
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST" enctype="multipart/form-data">
+
+                    {{ form.hidden_tag() }}
+
+                    <div class="mb-3">
+                        {{ form.title.label(class="form-label") }}
+                        {{ form.title(class="form-control") }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.content.label(class="form-label") }}
+                        {{ form.content(class="form-control", rows="8") }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.image.label(class="form-label") }}
+                        {{ form.image(class="form-control") }}
+                    </div>
+
+                    <div class="d-grid">
+                        {% if edit %}
+<button type="submit" class="btn btn-warning w-100">
+    Update Post
+</button>
+{% else %}
+{% if edit %}
+<button type="submit" class="btn btn-warning w-100">
+    Update Post
+</button>
+{% else %}
+{{ form.submit(class="btn btn-primary w-100") }}
+{% endif %}
+{% endif %}
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
